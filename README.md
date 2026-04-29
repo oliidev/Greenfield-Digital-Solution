@@ -1,4 +1,5 @@
 # Greenfield-Digital-Solution
+(The env file is only used for tests so no damage can be caused)
 
 Please fulfil this feedback form: https://forms.office.com/e/NAdhyhkJ8K
 
