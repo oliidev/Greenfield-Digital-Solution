@@ -1,0 +1,263 @@
+
+/* Default Page Styling */
+:root {
+    --green: #668953;
+    --black: #000000;
+    --yellow: #FFA600;
+    --bg: #f6f7f8;
+    --white: #ffffff;
+    --radius: 18px;
+    --red: #FF0000;
+}
+
+
+body {
+    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg);
+    color: var(--black);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Footer */
+footer {
+  font-size: 13px;
+  color: var(--white);
+  padding: 20px 48px;
+  border-top: 1px solid #e0e8d8;
+  background: #668953;
+}
+
+main {
+    padding-top: 20px;
+}
+
+.navbar {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.navbar-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 5%;
+
+    height: 72px;
+
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+}
+
+/* Logo */
+.logo img {
+    height: 56px; /* slightly smaller = more stable */
+}
+
+/* Nav lists */
+.nav-links,
+.nav-links-right {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+
+    margin: 0;
+    padding: 0;
+}
+
+/* Push right side */
+.nav-links-right {
+    margin-left: auto;
+}
+
+/* Lock font + styling */
+.navbar,
+.navbar * {
+    font-family: 'Inter', sans-serif;
+}
+
+/* Links */
+.nav-links a,
+.nav-links-right a {
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem; /* consistent across pages */
+    color: var(--black);
+    position: relative;
+    transition: 0.2s ease;
+}
+
+/* Greeting text */
+.nav-links span,
+.nav-links-right span {
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--green);
+}
+
+/* Hover */
+.nav-links a:hover,
+.nav-links-right a:hover {
+    color: var(--green);
+}
+
+/* Underline animation */
+.nav-links a::after,
+.nav-links-right a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0%;
+    height: 2px;
+    background: var(--green);
+    transition: width 0.2s ease;
+}
+
+.nav-links a:hover::after,
+.nav-links-right a:hover::after {
+    width: 100%;
+}
+
+/* Account icon */
+.account-logo img {
+    height: 36px;
+}
+
+/* Dropdown */
+.account-menu {
+    position: relative;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 110%;
+    right: 0;
+
+    background: white;
+    list-style: none;
+
+    padding: 8px 0;
+    min-width: 180px;
+
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+
+    display: none;
+}
+
+.dropdown-menu li {
+    padding: 10px 16px;
+}
+
+.dropdown-menu li a {
+    font-size: 0.95rem;
+}
+
+.dropdown-menu li:hover {
+    background: #f3f4f6;
+}
+/* Cookie Consent Banner */
+.cookie-banner {
+    position: fixed;
+    top: 0;              /* ADD THIS */
+    left: 0;
+    width: 100%;
+    height: 100vh;
+
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(6px);
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 9999;
+}
+.cookie-box {
+    background: white;
+    color: #111;
+    padding: 30px;
+    max-width: 520px;
+    border-radius: 16px;
+    text-align: center;
+
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    animation: fadeIn 0.3s ease;
+}
+
+.cookie-buttons button {
+    padding: 10px 18px;
+    border: none;
+    cursor: pointer;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+#accept-cookies {
+    background: var(--green);
+    color: white;
+}
+
+#accept-cookies:hover {
+    background: #557a45;
+}
+
+#reject-cookies {
+    background: #e5e7eb;
+}
+
+#reject-cookies:hover {
+    background: #d1d5db;
+}
+
+.cookie-link {
+    display: block;
+    margin-top: 10px;
+    font-size: 14px;
+}
+/* Form Alerts / Flash Notifications */
+
+.flash-container {
+    margin-top: 10px;
+}
+
+.alert {
+    padding: 0.9rem 1.25rem;
+    margin: 1rem auto;
+    max-width: 480px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-align: center;
+    position: relative;
+    z-index: 1100;
+}
+
+.alert-danger {
+    background-color: #fdecea;
+    color: #b91c1c;
+    border: 1px solid #f5c6cb;
+}
+
+.alert-success {
+    background-color: #ecfdf5;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+.alert-info {
+    background-color: #eff6ff;
+    color: #1e40af;
+    border: 1px solid #bfdbfe;
+}

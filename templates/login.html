@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greenfield Local Hub | Building a Sustainable Future</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/greenfield_logo.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/accountsystem.css') }}">
+    <script src="{{ url_for('static', filename='scripts.js') }}"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+<nav class="navbar">
+    <div class="navbar-container">
+        <a href="/" class="logo">
+            <img src="{{ url_for('static', filename='images/greenfield_logo.png') }}" alt="Logo">
+        </a>
+        <ul class="nav-links">
+            <li><a href="/">About Us</a></li>
+            <li><a href="/order">Order</a></li>
+            <li><a href="/loyalty">Loyalty</a></li>
+        </ul>
+        <ul class="nav-links-right">
+            {% if session.get('user') %}
+                <li><span>Hello, {{ session.user }}!</span></li>
+                <li><a href="/logout">Log Out</a></li>
+                <li class="account-menu">
+                    <a href="#" class="account-logo" onclick="toggleMenu(event)">
+                        <img src="{{ url_for('static', filename='images/account_circle.png') }}" alt="Account">
+                    </a>
+
+                    <ul class="dropdown-menu" id="dropdownMenu">
+                        <li><a href="/orderhistory">Order History</a></li>
+                        <li><a href="/accountsettings">Account Settings</a></li>
+                    </ul>
+                </li>
+            {% else %}
+                <li><a href="/register">Sign Up</a></li>
+                <li><a href="/login">Log In</a></li>
+            {% endif %}
+        </ul>
+    </div>
+</nav>
+
+
+<section class="separator-account">
+    <div class="separator-box" style="max-width:480px;">
+        <div class="flash-container">
+          {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+              {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">{{ message }}</div>
+              {% endfor %}
+            {% endif %}
+          {% endwith %}
+        </div>
+
+        <h1>Welcome Back!</h1>
+
+        <form method="POST" action="/login" class="auth-form">
+
+            <label>Username</label>
+            <input type="username" name="username" required>
+
+            <label>Password</label>
+            <input type="password" name="password" required>
+
+            <button type="submit" class="hero-btn primary large" style="width:100%; margin-top:1.5rem;">
+                Sign In
+            </button>
+
+        </form>
+
+        <p style="margin-top:1.5rem; text-align:center;">
+            Don’t have an account?
+            <a href="/register" style="font-weight:600;">Sign up</a>
+        </p>
+
+    </div>
+</section>
+
+
+<!-- FOOTER -->
+    <footer>
+        <p>&copy 2026 Greenfield Local Hub • For Building a Sustainable Future</p>
+        <a href="#" onclick="resetCookies()">Our Cookies</a>
+        <a href="/privacy-policy">Privacy Policy</a>
+    </footer>>
+
+
+</body>
+</html>

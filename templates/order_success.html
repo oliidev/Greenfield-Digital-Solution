@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Successful | Greenfield Local Hub</title>
+
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/greenfield_logo.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/order_success.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVBAR (same as your other pages) -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="/" class="logo">
+                <img src="{{ url_for('static', filename='images/greenfield_logo.png') }}" alt="Logo">
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="/">About Us</a></li>
+                <li><a href="/order">Order</a></li>
+                <li><a href="/loyalty">Loyalty</a></li>
+                {% if current_user.is_authenticated and current_user.is_admin %}
+                <li><a href="/admin">Admin Dashboard</a></li>
+                {% endif %}
+            </ul>
+
+            <ul class="nav-links-right">
+                {% if session.get('user') %}
+                    <li><span>Hello, {{ session.user }}!</span></li>
+                    <li><a href="/logout">Log Out</a></li>
+                {% else %}
+                    <li><a href="/register">Sign Up</a></li>
+                    <li><a href="/login">Log In</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+
+    <!-- SUCCESS CONTENT -->
+    <main>
+        <div class="success-container">
+            <div class="success-icon">✔</div>
+
+            <div class="success-title">
+                Order Confirmed!
+            </div>
+
+            <div class="success-text">
+                Thank you for your order!  🎉<br><br>
+                We have successfully processed your order!
+            </div>
+
+            <div class="success-actions">
+                <a href="/order">
+                    <button class="success-btn primary-btn">
+                        Order Again
+                    </button>
+                </a>
+
+                <a href="/orderhistory">
+                    <button class="success-btn secondary-btn">
+                        View My Orders
+                    </button>
+                </a>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

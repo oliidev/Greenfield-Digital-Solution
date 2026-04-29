@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Settings | Greenfield Local Hub</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/accountsettings.css') }}">
+    <script src="{{ url_for('static', filename='scripts.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/accountsettings.js') }}"></script>
+</head>
+
+<body>
+<nav class="navbar">
+    <div class="navbar-container">
+        <a href="/" class="logo">
+            <img src="{{ url_for('static', filename='images/greenfield_logo.png') }}" alt="Greenfield Logo">
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="/">About Us</a></li>
+            <li><a href="/order">Order</a></li>
+            <li><a href="/loyalty">Loyalty</a></li>
+            {% if current_user.is_authenticated and current_user.is_admin %}
+            <li><a href="/admin">Admin Dashboard</a></li>
+            {% endif %}
+        </ul>
+
+        <ul class="nav-links-right">
+            {% if session.get('user') %}
+                <li><span>Hello, {{ session.user }}!</span></li>
+                <li><a href="/logout">Log Out</a></li>
+
+                <li class="account-menu">
+                    <button class="account-logo" onclick="toggleMenu(event)" aria-haspopup="true">
+                        <img src="{{ url_for('static', filename='images/account_circle.png') }}" alt="Account menu">
+                    </button>
+
+                    <ul class="dropdown-menu" id="dropdownMenu">
+                        <li><a href="/orderhistory">Order History</a></li>
+                        <li><a href="/accountsettings">Account Settings</a></li>
+                    </ul>
+                </li>
+            {% else %}
+                <li><a href="/register">Sign Up</a></li>
+                <li><a href="/login">Log In</a></li>
+            {% endif %}
+        </ul>
+    </div>
+</nav>
+
+<main id="main-content">
+
+    <h1 class="page-title">Account Settings</h1>
+
+    <div class="settings-container">
+
+        <form method="POST" action="{{ url_for('account_settings') }}" class="settings-grid">
+
+            <!-- EMAIL -->
+            <section class="settings-card">
+                <h2>Email</h2>
+                <p class="section-desc">Update your email address</p>
+
+                <label for="current-email">Current Email</label>
+                <input id="current-email" type="email" value="{{ current_user.email }}" disabled>
+
+                <label for="new-email">New Email</label>
+                <input id="new-email" type="email" name="new_email">
+
+                <label for="email-password">Password</label>
+                <input id="email-password" type="password" name="email_password">
+            </section>
+
+            <!-- PASSWORD -->
+            <section class="settings-card">
+                <h2>Password</h2>
+                <p class="section-desc">Update your password</p>
+
+                <label for="new-password">New Password</label>
+                <input id="new-password" type="password" name="new_password">
+
+                <label for="current-password">Current Password</label>
+                <input id="current-password" type="password" name="current_password">
+            </section>
+            <!-- ADDRESS -->
+            <section class="settings-card full-width">
+                <h2>Delivery Address</h2>
+                <p class="section-desc">Your address for delivery orders</p>
+
+                {% set addr_parts = (current_user.delivery_address or '').rsplit(' ', 1) %}
+
+                <div class="form-row">
+                    <div>
+                        <label for="postcode">Postcode</label>
+                        <input id="postcode" type="text" name="postcode"
+                               value="{{ addr_parts[0] if addr_parts[0] else '' }}">
+                    </div>
+
+                    <div>
+                        <label for="house-number">House Number</label>
+                        <input id="house-number" type="text" name="house_number"
+                               value="{{ addr_parts[1] if addr_parts|length > 1 else '' }}">
+                    </div>
+                </div>
+            </section>
+
+            <!-- ACTIONS -->
+            <div class="actions full-width">
+                <button type="submit" class="primary-btn">Save Changes</button>
+                <button type="button" class="danger-btn" onclick="openDeleteModal()">
+                    Delete Account
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</main>
+
+<!-- MODAL -->
+<div id="deleteModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="delete-title">
+    <div class="modal-content">
+        <button class="close-btn" onclick="closeDeleteModal()" aria-label="Close">&times;</button>
+
+        <h2 id="delete-title">Delete Account</h2>
+        <p>Enter your password to confirm deletion.</p>
+
+        <form method="POST" action="{{ url_for('account_settings') }}">
+            <label for="delete-password">Password</label>
+            <input id="delete-password" type="password" name="delete_password" required>
+
+            <div class="modal-actions">
+                <button type="submit" name="delete_account" value="1" class="danger-btn">
+                    Confirm Delete
+                </button>
+                <button type="button" onclick="closeDeleteModal()" class="secondary-btn">
+                    Cancel
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

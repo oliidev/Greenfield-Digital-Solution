@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Loyalty page for customers to redeem their points">
+
+    <title>Loyalty | Greenfield Local Hub</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/greenfield_logo.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/loyalty.css') }}">
+    <script src="{{ url_for('static', filename='scripts.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/loyalty.js') }}" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+
+    <nav class="navbar" aria-label="Main navigation">
+        <div class="navbar-container">
+            <a href="/" class="logo">
+                <img src="{{ url_for('static', filename='images/greenfield_logo.png') }}" alt="Greenfield Local Hub logo">
+            </a>
+            <ul class="nav-links">
+                <li><a href="/">About Us</a></li>
+                <li><a href="/order">Order</a></li>
+                <li><a href="/loyalty">Loyalty</a></li>
+                {% if current_user.is_authenticated and current_user.is_admin %}
+                <li><a href="/admin">Admin Dashboard</a></li>
+                {% endif %}
+            </ul>
+            <ul class="nav-links-right">
+                {% if session.get('user') %}
+                    <li><span>Hello, {{ session.user }}!</span></li>
+                    <li><a href="/logout">Log Out</a></li>
+                    <li class="account-menu">
+                        <a href="#" class="account-logo" aria-label="Account menu" aria-haspopup="true" onclick="toggleMenu(event)">
+                            <img src="{{ url_for('static', filename='images/account_circle.png') }}" alt="">
+                        </a>
+                        <ul class="dropdown-menu" id="dropdownMenu" role="menu">
+                            <li role="menuitem"><a href="/orderhistory">Order History</a></li>
+                            <li role="menuitem"><a href="/accountsettings">Account Settings</a></li>
+                        </ul>
+                    </li>
+                {% else %}
+                    <li><a href="/register">Sign Up</a></li>
+                    <li><a href="/login">Log In</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+
+    <main id="main-content" class="loyalty-page">
+
+        <section class="loyalty-section" aria-labelledby="earnTitle">
+            <h1 id="earnTitle" class="section-title">Order to Earn Points</h1>
+
+            <div class="points-card">
+                <p class="points-count" aria-live="polite">
+                    You have <strong>{{ points }}</strong> points
+                </p>
+                <div class="progress-bar" role="progressbar" aria-valuenow="{{ points }}" aria-valuemin="0" aria-valuemax="500" aria-label="Loyalty points progress">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p class="points-hint">Earn 1 point for every £1 spent. Maximum 500 points.</p>
+            </div>
+        </section>
+
+        <section class="loyalty-section" aria-labelledby="spendTitle">
+            <h2 id="spendTitle" class="section-title">Spend Your Points</h2>
+            <p class="points-hint">We don't offer delivery options for the redemption of points</p>
+
+
+            <div id="redeemGrid" class="redeem-grid" aria-label="Redeemable products"></div>
+
+            <div id="redeemCart" class="redeem-cart" style="display:none" aria-live="polite">
+                <h3 class="cart-title">Your Points Basket</h3>
+                <div id="redeemCartItems"></div>
+                <p class="cart-total">Total: <strong><span id="redeemTotal">0</span> pts</strong></p>
+                <div class="cart-actions">
+                    <button class="redeem-btn" onclick="submitRedemption()">Redeem</button>
+                    <button class="redeem-btn secondary" onclick="clearRedeemCart()">Clear</button>
+                </div>
+            </div>
+
+            <p id="redeemMsg" class="redeem-msg" role="alert" aria-live="assertive"></p>
+        </section>
+
+    </main>
+
+    <script>
+        const points = {{ points }};
+        const maxPoints = 500;
+        const percentage = Math.min((points / maxPoints) * 100, 100);
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById("progressFill").style.width = percentage + "%";
+        });
+    </script>
+
+</body>
+</html>

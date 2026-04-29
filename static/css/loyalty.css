@@ -1,0 +1,183 @@
+.loyalty-page {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 108px 24px 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+}
+
+.loyalty-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.section-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--green);
+    margin: 0;
+}
+
+/* ── Points card ── */
+.points-card {
+    background: white;
+    border-radius: 16px;
+    padding: 24px 28px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.points-count {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0;
+    color: #333;
+}
+
+.points-count strong {
+    color: var(--green);
+    font-size: 1.3rem;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 20px;
+    background: #eee;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--green);
+    transition: width 1s ease-in-out;
+}
+
+.points-hint {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.82rem;
+    color: #888;
+    margin: 0;
+}
+
+/* ── Redeem grid ── */
+.redeem-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: flex-start;
+}
+
+.redeem-grid h3 {
+    width: 100%;
+    text-align: left;
+    color: var(--green);
+    margin: 8px 0 4px;
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+}
+
+.redeem-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    width: 160px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.2s;
+}
+
+.redeem-card:hover {
+    box-shadow: 0 4px 16px rgba(102,137,83,0.15);
+}
+
+.redeem-card img {
+    width: 100%;
+    height: 100px;
+    object-fit: contain;
+    padding: 10px;
+    background: white;
+}
+
+.redeem-card-body {
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: flex-start;
+}
+
+.redeem-name { font-weight: 700; font-size: 0.85rem; color: #222; }
+.redeem-pts { color: var(--green); font-weight: 700; font-size: 0.9rem; }
+
+.redeem-cart {
+    background: #f9fafb;
+    border-radius: 12px;
+    padding: 20px 24px;
+    border: 1.5px solid #e5e7eb;
+}
+
+.cart-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0 0 12px;
+    color: #222;
+}
+
+.cart-total {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    margin: 12px 0;
+    color: #333;
+}
+
+.cart-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.redeem-cart-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 0.9rem;
+    font-family: 'Inter', sans-serif;
+}
+
+.redeem-btn {
+    background: var(--green);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 18px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: background 0.2s;
+}
+
+.redeem-btn:hover { background: #527040; }
+.redeem-btn:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+.redeem-btn.small { padding: 5px 12px; font-size: 0.8rem; }
+.redeem-btn.secondary { background: #e53935; }
+.redeem-btn.secondary:hover { background: #c62828; }
+
+.redeem-msg {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--green);
+    min-height: 1.4em;
+}
+

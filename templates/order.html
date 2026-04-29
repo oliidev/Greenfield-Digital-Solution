@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order | Greenfield Local Hub</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/greenfield_logo.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/order.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/order_modals.css') }}">
+    <script src="{{ url_for('static', filename='js/order.js') }}"></script>
+    <script src="{{ url_for('static', filename='scripts.js') }}"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+
+
+
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="/" class="logo">
+                <img src="{{ url_for('static', filename='images/greenfield_logo.png') }}" alt="Logo">
+            </a>
+            <ul class="nav-links">
+                <li><a href="/">About Us</a></li>
+                <li><a href="/order">Order</a></li>
+                <li><a href="/loyalty">Loyalty</a></li>
+                {% if current_user.is_authenticated and current_user.is_admin %}
+                <li><a href="/admin">Admin Dashboard</a></li>
+                {% endif %}
+            </ul>
+            <ul class="nav-links-right">
+                {% if session.get('user') %}
+                    <li><span>Hello, {{ session.user }}!</span></li>
+                    <li><a href="/logout">Log Out</a></li>
+                    <li class="account-menu">
+                        <a href="#" class="account-logo" onclick="toggleMenu(event)">
+                            <img src="{{ url_for('static', filename='images/account_circle.png') }}" alt="Account">
+                        </a>
+                        <ul class="dropdown-menu" id="dropdownMenu">
+                            <li><a href="/orderhistory">Order History</a></li>
+                            <li><a href="/accountsettings">Account Settings</a></li>
+                        </ul>
+                    </li>
+                {% else %}
+                    <li><a href="/register">Sign Up</a></li>
+                    <li><a href="/login">Log In</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+
+    <main class="order-page">
+
+        <div class="search-wrap">
+            <input
+                class="search-bar"
+                type="text"
+                placeholder="Search.."
+                id="searchInput"
+                oninput="handleSearch()"
+            />
+        </div>
+
+        <div id="categories">
+            {% for category, products in catalogue.items() %}
+            <div class="category" data-category="{{ category }}">
+
+                <div class="category-header">
+                    <h2 class="category-title">{{ category }}</h2>
+                </div>
+
+                <div class="scroll-row-wrap">
+                    <div class="scroll-row" id="row-{{ category | replace(' ', '-') | replace('&', 'and') }}">
+                        {% for product in products %}
+                        <div class="product-card {% if not product.in_stock %}out-of-stock{% endif %}"
+                            data-id="{{ product.id }}"
+                            data-name="{{ product.name | lower }}"
+                            data-img="{{ url_for('static', filename='images/products/' ~ product.image) }}"
+                            data-price="{{ product.price }}"
+                            data-description="{{ product.description }}"
+                            data-available="{{ 'true' if product.in_stock else 'false' }}"
+                            onclick="openModal(this)">
+                        <div class="card-img">
+                        <img
+                            src="{{ url_for('static', filename='images/products/' ~ product.image) }}"
+                            alt="{{ product.name }}"
+                            loading="lazy"
+                        />
+                    </div>
+
+            <div class="card-bar">
+                <div class="card-info">
+                    <div class="card-name">{{ product.name }}</div>
+                    <div class="card-price">{{ product.price }} /kg</div>
+                    {% if not product.in_stock %}
+                    <div class="out-of-stock-label">Out of Stock</div>
+                    {% endif %}
+                </div>
+
+                <button class="card-add-btn"
+                    onclick="event.stopPropagation(); quickAdd({{ product.id }}, this)"
+                    {% if not product.in_stock %}disabled{% endif %}>Add</button>
+            </div>
+        </div>
+                {% endfor %}
+                </div>
+                    <button
+                        class="arrow-btn"
+                        onclick="scrollRow('row-{{ category | replace(' ', '-') | replace('&', 'and') }}', 1)"
+                        aria-label="Scroll {{ category }}"
+                    >></button>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </main>
+
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+        <div class="modal" onclick="event.stopPropagation()">
+            <button class="modal-back" onclick="closeModal()">&#8592;</button>
+            <div class="modal-img-wrap">
+                <img id="modalImg" src="" alt="" />
+            </div>
+            <div class="modal-body">
+                <div class="modal-header-row">
+                    <div>
+                        <div class="modal-name" id="modalName"></div>
+                        <div class="modal-price" id="modalPrice"></div>
+                    </div>
+                    <div class="modal-availability" id="modalAvailability"></div>
+                </div>
+                <div class="modal-description" id="modalDescription"></div>
+                <div class="modal-footer">
+                    <div class="qty-control">
+                        <button class="qty-btn" onclick="changeQty(-1)">–</button>
+                        <span class="qty-value" id="modalQty">1</span>
+                        <button class="qty-btn" onclick="changeQty(1)">+</button>
+                    </div>
+                    <button class="modal-add-btn" onclick="addFromModal()">Done</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="basket-bar" id="basketBar">
+        <div class="basket-summary" id="basketSummary"></div>
+        <div class="basket-actions">
+            <button type="button" class="basket-btn cancel-btn" onclick="cancelOrder()">Cancel Order</button>
+            <button type="button" class="basket-btn" onclick="openOrderSummary()">Place Order ›</button>
+        </div>
+        <!-- Hidden input still carried for server side fallback if needed -->
+        <input type="hidden" name="selected_ids" id="selectedIds" value="">
+    </div>
+
+    <footer>
+        <p>&copy 2026 Greenfield Local Hub • For Building a Sustainable Future</p>
+        <a href="#" onclick="resetCookies()">Our Cookies</a>
+        <a href="/privacy-policy">Privacy Policy</a>
+    </footer>
+
+    <div id="fulfillmentOverlay">
+        <div class="fulfillment-modal" onclick="event.stopPropagation()">
+
+            <div class="fulfillment-header">
+                <button class="fulfillment-back-btn" onclick="backToSummary()" aria-label="Back to order summary">&#8592;</button>
+                <span class="fulfillment-title">Collection or Delivery?</span>
+            </div>
+
+            <div class="fulfillment-body">
+                <p class="fulfillment-subtitle">Choose one of the options below to continue to checkout!</p>
+
+                <button class="fulfillment-option" onclick="proceedToStripe('collection')">
+                    <div>
+                        <div class="fulfillment-opt-title">Collection</div>
+                        <div class="fulfillment-opt-desc">Pick up your order from us!.</div>
+                    </div>
+                </button>
+
+                <button class="fulfillment-option" onclick="checkAndProceedDelivery()">
+                    <div>
+                        <div class="fulfillment-opt-title">Delivery</div>
+                        <div class="fulfillment-opt-desc">We'll bring your order straight to you!.</div>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="orderSummaryOverlay">
+        <div class="os-modal" onclick="event.stopPropagation()">
+
+            <div class="os-header">
+                <button class="os-back-btn" onclick="closeOrderSummary()" aria-label="Back to menu">&#8592;</button>
+                <span class="os-title">Your Order</span>
+            </div>
+
+            <div class="os-list" id="orderSummaryList">
+            </div>
+
+            <div class="os-footer">
+                <div class="os-total-row">
+                    <span class="os-total-label">Your Total</span>
+                    <span class="os-total-amount" id="orderSummaryTotal">£0.00</span>
+                </div>
+                <button class="os-checkout-btn" onclick="openFulfillmentModal()">
+                    Checkout &rsaquo;
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="stripe-loading-overlay" id="stripeLoadingOverlay">
+        <div class="stripe-spinner"></div>
+        <span class="stripe-loading-text">Taking you to secure payment…</span>
+    </div>
+
+
+    <script>
+        var userHasAddress = {{ 'true' if current_user.delivery_address else 'false' }};
+    </script>
+
+
+</body>
+</html>

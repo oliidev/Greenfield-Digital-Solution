@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Information About Our Local, Sustainable practices.">
+    <title>Greenfield Local Hub | Building a Sustainable Future</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/greenfield_logo.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/aboutus.css') }}">
+    <script src="{{ url_for('static', filename='scripts.js') }}"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="cookie-banner" class="cookie-banner">
+        <div class="cookie-box">
+            <h3>We use cookies</h3>
+            <p>
+                We use essential cookies to make our site work. With your consent, we may also use analytics cookies to improve our services.
+            </p>
+
+            <div class="cookie-buttons">
+                <button id="accept-cookies">Accept All</button>
+                <button id="reject-cookies">Reject Non-Essential</button>
+            </div>
+
+            <a href="/privacy-policy" class="cookie-link">Learn more about our policies</a>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="/" class="logo">
+                <img src="{{ url_for('static', filename='images/greenfield_logo.png') }}" alt="Logo">
+            </a>
+            <ul class="nav-links">
+                <li><a href="/">About Us</a></li>
+                <li><a href="/order">Order</a></li>
+                <li><a href="/loyalty">Loyalty</a></li>
+                {% if current_user.is_authenticated and current_user.is_admin %}
+                <li><a href="/admin">Admin Dashboard</a></li>
+                {% endif %}
+            </ul>
+            <ul class="nav-links-right">
+                {% if session.get('user') %}
+                    <li><span>Hello, {{ session.user }}!</span></li>
+                    <li><a href="/logout">Log Out</a></li>
+                    <li class="account-menu">
+                        <a href="#" class="account-logo" onclick="toggleMenu(event)">
+                            <img src="{{ url_for('static', filename='images/account_circle.png') }}" alt="Account">
+                        </a>
+
+                        <ul class="dropdown-menu" id="dropdownMenu">
+                            <li><a href="/orderhistory">Order History</a></li>
+                            <li><a href="/accountsettings">Account Settings</a></li>
+                        </ul>
+                    </li>
+                {% else %}
+                    <li><a href="/register">Sign Up</a></li>
+                    <li><a href="/login">Log In</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+
+
+    <main class="about-wrapper">
+
+        <!-- Who Are We? -->
+        <section class="section-who">
+            <img src="{{ url_for('static', filename='images/aboutus_img_1.png') }}" alt="Fresh local produce" />
+            <div class="text">
+                <h2>Who Are We?</h2>
+                <p>Here at Greenfield Local Hub (GLH) we are a cooperative of local farmers and food producers who work together to supply fresh, high-quality goods to the community using sustainable agricultural practices.</p>
+            </div>
+        </section>
+
+        <!-- Why Buy Local? -->
+        <section class="section-why">
+            <h2>Why should you buy local produce?</h2>
+            <p>Buying local produce supports local farmers and strengthens the local economy while providing fresher, seasonal food. It also reduces transportation distance, which lowers environmental impact and helps ensure better quality and traceability of the products you buy.</p>
+        </section>
+
+        <!-- Our Practices -->
+        <section class="section-practices">
+            <div class="text">
+                <h2>Our Practices</h2>
+                <p>We follow sustainable practices to protect the environment and ensure long-term food production. These practices can include growing seasonal crops, reducing chemical use, supporting animal welfare, and using responsible land and water management to maintain healthy soil and ecosystems.</p>
+            </div>
+            <img src="{{ url_for('static', filename='images/aboutus_img_2.png') }}" alt="Farmer holding fresh vegetables" />
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy 2026 Greenfield Local Hub • For Building a Sustainable Future</p>
+        <a href="#" onclick="resetCookies()">Our Cookies</a>
+        <a href="/privacy-policy">Privacy Policy</a>
+    </footer>
+
+</body>
+</html>

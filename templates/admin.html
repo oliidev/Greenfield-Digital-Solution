@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Greenfield Local Hub </title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/greenfield_logo.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+    <script src="{{ url_for('static', filename='scripts.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/admin.js') }}" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="/" class="logo">
+                <img src="{{ url_for('static', filename='images/greenfield_logo.png') }}" alt="Logo">
+            </a>
+            <ul class="nav-links">
+                <li><a href="/">About Us</a></li>
+                <li><a href="/order">Order</a></li>
+                <li><a href="/loyalty">Loyalty</a></li>
+                {% if current_user.is_authenticated and current_user.is_admin %}
+                <li><a href="/admin">Admin Dashboard</a></li>
+                {% endif %}
+            </ul>
+            <ul class="nav-links-right">
+                {% if session.get('user') %}
+                    <li><span>Hello, {{ session.user }}!</span></li>
+                    <li><a href="/logout">Log Out</a></li>
+                    <li class="account-menu">
+                        <a href="#" class="account-logo" onclick="toggleMenu(event)">
+                            <img src="{{ url_for('static', filename='images/account_circle.png') }}" alt="Account">
+                        </a>
+                        <ul class="dropdown-menu" id="dropdownMenu">
+                            <li><a href="/orderhistory">Order History</a></li>
+                            <li><a href="/accountsettings">Account Settings</a></li>
+                        </ul>
+                    </li>
+                {% else %}
+                    <li><a href="/register">Sign Up</a></li>
+                    <li><a href="/login">Log In</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+
+    <section class="admin-section" id="inventory-section">
+
+        <button class="admin-btn" onclick="openAddModal()">+ Add Product</button>
+
+        <table class="inventory-table" id="inventoryTable">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Actions</th>
+                    <th>Price</th>
+                    <th>Points Price</th>
+                    <th>Stock</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for product in products %}
+                <tr id="row-{{ product.product_id }}">
+                    <td>{{ product.product_name }}</td>
+                    <td>{{ product.category }}</td>
+                    <td>£{{ "%.2f"|format(product.price) }}</td>
+                    <td>{{ product.points_price | int }} pts</td>
+                    <td>
+                        <span class="stock-badge {% if product.in_stock %}in-stock{% else %}out-stock{% endif %}">
+                            {{ "In Stock" if product.in_stock else "Out of Stock" }}
+                        </span>
+                    </td>
+                    <td class="action-btns">
+                        <button class="admin-btn small" onclick="openEditModal({{ product.product_id }}, '{{ product.product_name }}', {{ product.price }}, {{ product.points_price }}, '{{ product.category }}', '{{ product.image }}')">Edit</button>
+                        <button class="admin-btn small toggle-btn" onclick="toggleStock({{ product.product_id }}, this)">
+                            {{ "Mark Unavailable" if product.in_stock else "Mark Available" }}
+                        </button>
+                        <button class="admin-btn small danger" onclick="deleteProduct({{ product.product_id }})">Delete</button>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+    <div class="admin-modal-overlay" id="editOverlay" onclick="closeEditModal()">
+        <div class="admin-modal" onclick="event.stopPropagation()">
+            <h3>Edit Product</h3>
+            <input type="hidden" id="editProductId">
+            <label>Name
+                <input type="text" id="editName">
+            </label>
+            <label>Price (£)
+                <input type="number" step="0.01" id="editPrice">
+            </label>
+            <label>Points Price
+                <input type="number" step="1" id="editPointsPrice">
+            </label>
+            <label>
+                Category
+                <input type="text" id="editCategory">
+            </label>
+            <label>Image
+                <div class="img-picker">
+                    <input type="file" id="editImageFile" accept="image/*" style="display:none">
+                    <button type="button" class="admin-btn small" onclick="document.getElementById('editImageFile').click()">Choose Image</button>
+                    <span id="editDropLabel" style="font-size:0.8rem; color:#888;">No image chosen</span>
+                </div>
+                <img id="editImagePreview" src="" alt="" style="display:none; max-height:80px; margin-top:8px; border-radius:6px;">
+            </label>
+            <div class="admin-modal-footer">
+                <button class="admin-btn" onclick="submitEdit()">Save</button>
+                <button class="admin-btn danger" onclick="closeEditModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="admin-modal-overlay" id="addOverlay" onclick="closeAddModal()">
+        <div class="admin-modal" onclick="event.stopPropagation()">
+            <h3>Add Product</h3>
+            <label>Name
+                <input type="text" id="addName">
+            </label>
+            <label>Price (£)
+                <input type="number" step="0.01" id="addPrice">
+            </label>
+            <label>Points Price
+                <input type="number" step="1" id="addPointsPrice">
+            </label>
+            <label>Category
+                <select id="addCategory">
+                    <option value="" disabled selected>Select a category</option>
+                </select>
+            </label>
+            <label>Image
+                <div class="img-picker">
+                    <input type="file" id="addImageFile" accept="image/*" style="display:none">
+                    <button type="button" class="admin-btn small" onclick="document.getElementById('addImageFile').click()">Choose Image</button>
+                    <span id="addDropLabel" style="font-size:0.8rem; color:#888;">No image chosen</span>
+                </div>
+                <img id="addImagePreview" src="" alt="" style="display:none; max-height:80px; margin-top:8px; border-radius:6px;">
+            </label>
+            <div class="admin-modal-footer">
+                <button class="admin-btn" onclick="submitAdd()">Add</button>
+                <button class="admin-btn danger" onclick="closeAddModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <table class="orders-table">
+        <thead>
+            <tr>
+                <th></th>
+                <th>Order</th>
+                <th>User</th>
+                <th>Date</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Fulfillment</th>
+                <th>Address</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        {% for order in orders %}
+
+        <tr class="order-row" onclick="toggleOrder({{ order.order_id }})">
+            <td>
+                <span id="arrow-{{ order.order_id }}" class="arrow">▶</span>
+            </td>
+
+            <td>#{{ order.order_id }}</td>
+            <td>{{ order.user.username }}</td>
+            <td>{{ order.order_date.strftime("%d %b %Y %H:%M") }}</td>
+            <td>£{{ "%.2f"|format(order.order_total) }}</td>
+
+
+            <td>
+                <span class="status-badge {{ order.status|lower }}">
+                    {{ order.status }}
+                </span>
+            </td>
+
+            <td>
+                <span class="fulfillment-tag {% if order.order_total == 0 %}collection{% else %}{{ order.fulfillment }}{% endif %}">
+                    {% if order.order_total == 0 %}
+                        collection
+                    {% else %}
+                        {{ order.fulfillment }}
+                    {% endif %}
+                </span>
+            </td>
+
+            <td>
+                {% if order.fulfillment == 'delivery' %}
+                    {{ order.delivery_address or '—' }}
+                {% else %}
+                    <span style="color:#aaa;">—</span>
+                {% endif %}
+            </td>
+            <td>
+                <button class="admin-btn small"
+                    onclick="event.stopPropagation(); markComplete({{ order.order_id }})">
+                    Mark Complete
+                </button>
+            </td>
+        </tr>
+
+        <tr id="order-{{ order.order_id }}" class="order-details">
+            <td colspan="8">
+                <div class="order-items">
+                    {% for item in order.items %}
+                        <div class="order-item">
+                            <span class="item-name">
+                                {{ item.product.product_name }}
+                            </span>
+
+                            <span class="item-qty">
+                                x{{ item.quantity }}
+                            </span>
+
+                            <span>
+                                £{{ "%.2f"|format(item.price * item.quantity) }}
+                            </span>
+                        </div>
+                    {% endfor %}
+                </div>
+            </td>
+        </tr>
+
+        {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

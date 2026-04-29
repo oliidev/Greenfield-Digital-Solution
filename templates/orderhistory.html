@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Order History</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/orderhistory.css') }}">
+    <script defer src="{{ url_for('static', filename='scripts.js') }}"></script>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="navbar-container">
+        <a href="/" class="logo">
+            <img src="{{ url_for('static', filename='images/greenfield_logo.png') }}" alt="Greenfield Logo">
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="/">About Us</a></li>
+            <li><a href="/order">Order</a></li>
+            <li><a href="/loyalty">Loyalty</a></li>
+            {% if current_user.is_authenticated and current_user.is_admin %}
+            <li><a href="/admin">Admin Dashboard</a></li>
+            {% endif %}
+        </ul>
+
+        <ul class="nav-links-right">
+            {% if session.get('user') %}
+                <li><span>Hello, {{ session.user }}!</span></li>
+                <li><a href="/logout">Log Out</a></li>
+
+                <li class="account-menu">
+                    <button class="account-logo" onclick="toggleMenu(event)" aria-haspopup="true">
+                        <img src="{{ url_for('static', filename='images/account_circle.png') }}" alt="Account menu">
+                    </button>
+
+                    <ul class="dropdown-menu" id="dropdownMenu">
+                        <li><a href="/orderhistory">Order History</a></li>
+                        <li><a href="/accountsettings">Account Settings</a></li>
+                    </ul>
+                </li>
+            {% else %}
+                <li><a href="/register">Sign Up</a></li>
+                <li><a href="/login">Log In</a></li>
+            {% endif %}
+        </ul>
+    </div>
+</nav>
+
+<main id="main-content">
+
+    <h1 class="page-title">Your Order History</h1>
+
+    <section class="orders-container">
+
+        {% for order in orders %}
+        <article class="order-card">
+
+            <!-- HEADER -->
+            <button
+                class="order-header"
+                aria-expanded="false"
+                aria-controls="order-{{ order.order_id }}"
+                onclick="toggleOrder({{ order.order_id }}, this)"
+            >
+                <div>
+                    <h2>Order #{{ order.order_id }}</h2>
+                    <small>{{ order.order_date.strftime("%d %b %Y %H:%M") }}</small>
+
+                    <span class="fulfillment-tag {{ order.fulfillment }}">
+                        {{ order.fulfillment }}
+                    </span>
+                </div>
+
+                <div class="order-summary">
+                    <span>£{{ "%.2f"|format(order.order_total) }}</span>
+
+                    <span class="status {{ order.status|lower }}">
+                        {{ order.status }}
+                    </span>
+
+                    <span id="arrow-{{ order.order_id }}" class="arrow">▶</span>
+                </div>
+            </button>
+
+            <!-- BODY -->
+            <div class="order-body" id="order-{{ order.order_id }}">
+
+                {% for item in order.items %}
+                <div class="order-item">
+                    <span>{{ item.product.product_name }}</span>
+                    <span>x{{ item.quantity }}</span>
+                    <span>£{{ "%.2f"|format(item.price * item.quantity) }}</span>
+                </div>
+                {% endfor %}
+
+            </div>
+
+        </article>
+        {% endfor %}
+
+    </section>
+
+</main>
+
+</body>
+</html>

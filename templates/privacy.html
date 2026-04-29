@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy | Greenfield Local Hub</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/privacy.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="/" class="logo">
+                <img src="{{ url_for('static', filename='images/greenfield_logo.png') }}" alt="Logo">
+            </a>
+            <ul class="nav-links">
+                <li><a href="/">About Us</a></li>
+                <li><a href="/order">Order</a></li>
+                <li><a href="/loyalty">Loyalty</a></li>
+                {% if current_user.is_authenticated and current_user.is_admin %}
+                <li><a href="/admin">Admin Dashboard</a></li>
+                {% endif %}
+            </ul>
+            <ul class="nav-links-right">
+                {% if session.get('user') %}
+                    <li><span>Hello, {{ session.user }}!</span></li>
+                    <li><a href="/logout">Log Out</a></li>
+                    <li class="account-menu">
+                        <a href="#" class="account-logo" onclick="toggleMenu(event)">
+                            <img src="{{ url_for('static', filename='images/account_circle.png') }}" alt="Account">
+                        </a>
+
+                        <ul class="dropdown-menu" id="dropdownMenu">
+                            <li><a href="/orderhistory">Order History</a></li>
+                            <li><a href="/accountsettings">Account Settings</a></li>
+                        </ul>
+                    </li>
+                {% else %}
+                    <li><a href="/register">Sign Up</a></li>
+                    <li><a href="/login">Log In</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+
+<main class="policy-wrapper">
+
+    <h1>Privacy Policy</h1>
+    <p class="last-updated">Last updated: March 2026</p>
+
+    <section>
+        <h2>1. Who We Are</h2>
+        <p>
+            Greenfield Local Hub is a cooperative of local farmers and food producers providing fresh, sustainable produce to the community.
+        </p>
+        <p>Email: Email@gmail.com</p>
+    </section>
+
+    <section>
+        <h2>2. What Information We Collect</h2>
+
+        <h3>Personal Information</h3>
+        <ul>
+            <li>Name</li>
+            <li>Email Address</li>
+            <li>Account Details</li>
+
+        </ul>
+
+        <h3>Order Information</h3>
+        <ul>
+            <li>Order Details</li>
+            <li>Order History</li>
+        </ul>
+
+        <h3>Technical Data</h3>
+        <ul>
+            <li>IP Address</li>
+            <li>Browser Info</li>
+            <li>Device Info</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>3. How We Use Your Information</h2>
+        <ul>
+            <li>To manage your account</li>
+            <li>To process your orders</li>
+            <li>To improve our website</li>
+            <li>To communicate with you</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>4. Cookies</h2>
+        <p>We use cookies to improve your experience.</p>
+
+        <h3>Essential Cookies</h3>
+        <p>Required for login, security, and shopping cart functionality.</p>
+
+        <h3>Analytics Cookies</h3>
+        <p>Used to understand how users interact with our site (only with your consent).</p>
+    </section>
+
+    <section>
+        <h2>5. Legal Basis</h2>
+        <ul>
+            <li>Contract – to process orders</li>
+            <li>Legitimate interest – to improve services</li>
+            <li>Consent – for analytics cookies</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>6. Data Storage</h2>
+        <p>
+            We store your data securely using encrypted connections and restrict access to authorised users only.
+        </p>
+    </section>
+
+    <section>
+        <h2>7. Your Rights</h2>
+        <ul>
+            <li>Access your data</li>
+            <li>Correct your data</li>
+            <li>Request deletion</li>
+            <li>Withdraw consent</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>8. Third Parties</h2>
+        <p>
+            We do not sell your data. We may share it with trusted providers such as Stripe for payments.
+        </p>
+    </section>
+</main>
+
+<!-- FOOTER -->
+    <footer>
+        <p>&copy 2026 Greenfield Local Hub • For Building a Sustainable Future</p>
+        <a href="#" onclick="resetCookies()">Our Cookies</a>
+        <a href="/privacy-policy">Privacy Policy</a>
+    </footer>>
+
+</body>
+</html>

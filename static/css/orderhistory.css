@@ -1,0 +1,103 @@
+/* ========================= */
+/* ORDER HISTORY PAGE        */
+/* ========================= */
+
+.page-title {
+    text-align: center;
+    margin: 40px 0;
+    color: var(--green);
+    font-family: 'Inter', sans-serif;
+}
+
+.orders-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 0 20px;
+}
+
+.order-card {
+    border: 1px solid #d1d5db;
+    border-radius: 14px;
+    background: white;
+    overflow: hidden;
+}
+
+.order-header {
+    width: 100%;
+    border: none;
+    background: #f3f4f6;
+    padding: 18px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+}
+
+.order-header:hover {
+    background: #e5e7eb;
+}
+
+.order-header h2 {
+    margin: 0;
+    font-size: 1rem;
+    font-family: 'Inter', sans-serif;
+}
+
+.order-summary {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.status {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+}
+
+.status.pending {
+    background: #fed7aa;
+    color: #7c2d12;
+}
+
+.status.completed {
+    background: #bbf7d0;
+    color: #14532d;
+}
+
+.fulfillment-tag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--green);
+    font-family: 'Inter', sans-serif;
+}
+
+.order-body {
+    display: none;
+    padding: 15px 18px;
+    font-family: 'Inter', sans-serif;
+}
+
+.order-body.open {
+    display: block;
+}
+
+.order-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #d1d5db;
+    font-family: 'Inter', sans-serif;
+}
+
+.order-item:last-child {
+    border-bottom: none;
+}

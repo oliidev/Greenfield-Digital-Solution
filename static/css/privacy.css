@@ -1,0 +1,40 @@
+/* Privacy Policy Page */
+
+.policy-wrapper {
+    max-width: 900px;
+    margin: 120px auto 60px auto; /* pushes below navbar */
+    padding: 0 20px;
+}
+
+.policy-wrapper h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.last-updated {
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.policy-wrapper h2 {
+    margin-top: 30px;
+    color: var(--green);
+}
+
+.policy-wrapper h3 {
+    margin-top: 15px;
+    font-size: 1.1rem;
+}
+
+.policy-wrapper p {
+    margin-top: 10px;
+}
+
+.policy-wrapper ul {
+    margin-top: 10px;
+    padding-left: 20px;
+}
+
+.policy-wrapper li {
+    margin-bottom: 6px;
+}
