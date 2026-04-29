@@ -14,3 +14,8 @@ The following are the necessary libraries/dependencies to be able to properly ru
 - Pytz
 - werkzeug.utils
 - Datetime
+
+DB Browser for SQLite: https://sqlitebrowser.org/dl/ 
+The database is so that you can view the data being processed.
+
+You will also have to edit line 24 within the main.py file and set the filepath to a valid filepath on your device.
